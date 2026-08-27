@@ -1,0 +1,43 @@
+{% extends "base.html" %} {% block title %}Location | {{ settings.app_name }}{%
+endblock %} {% block content %}
+<section class="page-heading">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>/</span><strong>Location</strong>
+  </div>
+  <p class="eyebrow">Find your way here</p>
+  <h1>Take the scenic route to Shiroda, Velaghar.</h1>
+  <p>
+    Samundar Resorts & Restaurant<br />Shiroda - Velagar Rd, Shiroda, Velagar,
+    Maharashtra 416518
+  </p>
+</section>
+<section class="location-content band">
+  <div class="map-placeholder">
+    <div>
+      <span>Samundar Resorts</span
+      ><strong>Shiroda, Velaghar, Maharashtra</strong
+      ><a
+        class="text-link"
+        href="https://www.google.com/maps/search/?api=1&query=Samundar+Resorts+Shiroda+Velaghar+Maharashtra"
+        target="_blank"
+        rel="noopener"
+        >Open in Google Maps &rarr;</a
+      >
+    </div>
+  </div>
+  <div>
+    <p class="eyebrow">How to get here</p>
+    <h2>Arrive at your own pace.</h2>
+    <div class="travel-notes">
+      <p>
+        <strong>Location</strong>Shiroda - Velaghar Road, Maharashtra 416518
+      </p>
+      <p><strong>Phone</strong><a href="tel:09403853075">094038 53075</a></p>
+      <p><strong>Hours</strong>Open 24 hours</p>
+    </div>
+    <a class="button" href="/contact"
+      >Contact the resort <span aria-hidden="true">&rarr;</span></a
+    >
+  </div>
+</section>
+{% endblock %}

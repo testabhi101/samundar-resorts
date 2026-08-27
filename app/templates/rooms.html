@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block title %}Rooms | {{ settings.app_name }}{%
+endblock %} {% block content %}
+<section class="page-heading">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>/</span><strong>Rooms</strong>
+  </div>
+  <p class="eyebrow">Stay your way</p>
+  <h1>Rooms with a little more calm.</h1>
+  <p>
+    Placeholder room details are ready to be replaced with your own photographs
+    and information.
+  </p>
+</section>
+<section class="room-list band">
+  {% for room in rooms %}
+  <article class="room-card">
+    <img src="{{ room.image_path }}" alt="{{ room.name }} placeholder image" />
+    <div class="room-card-body">
+      <div class="room-topline">
+        <span class="eyebrow">Room {{ '%02d'|format(loop.index) }}</span
+        ><span class="price"
+          >INR {{ room.price_per_night }} <small>/ night</small></span
+        >
+      </div>
+      <h2>{{ room.name }}</h2>
+      <p>{{ room.description }}</p>
+      <p class="amenities">{{ room.amenities }}</p>
+      <a class="text-link" href="/book?room_id={{ room.id }}"
+        >Reserve this room &rarr;</a
+      >
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

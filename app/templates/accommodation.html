@@ -1,0 +1,39 @@
+{% extends "base.html" %} {% block title %}Accommodation | {{ settings.app_name
+}}{% endblock %} {% block content %}
+<section class="page-heading">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>/</span><strong>Accommodation</strong>
+  </div>
+  <p class="eyebrow">Your coastal stay</p>
+  <h1>Accommodation made for switching off.</h1>
+  <p>
+    Choose a simple, comfortable base for your time in Shiroda, Velaghar. These
+    are placeholder details ready for your final room content.
+  </p>
+</section>
+<section class="accommodation-list band">
+  {% for room in rooms %}
+  <article
+    class="accommodation-row {% if loop.index is even %}reverse{% endif %}"
+  >
+    <img src="{{ room.image_path }}" alt="{{ room.name }} placeholder image" />
+    <div>
+      <p class="eyebrow">Room {{ '%02d'|format(loop.index) }}</p>
+      <h2>{{ room.name }}</h2>
+      <p>{{ room.description }}</p>
+      <p class="amenities">{{ room.amenities }}</p>
+      <a class="button" href="/book?room_id={{ room.id }}"
+        >Book this room <span aria-hidden="true">&rarr;</span></a
+      >
+    </div>
+  </article>
+  {% endfor %}
+</section>
+<section class="cta band">
+  <div>
+    <p class="eyebrow">Your next stay</p>
+    <h2>Your coastal escape<br />starts here.</h2>
+  </div>
+  <a class="button" href="/book">Book now</a>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %} {% block title %}Log in | {{ settings.app_name }}{%
+endblock %} {% block content %}
+<section class="page-heading compact">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>/</span><strong>Log in</strong>
+  </div>
+  <p class="eyebrow">Welcome back</p>
+  <h1>Log in to manage your stay.</h1>
+  <p>Use your email and password to book and manage reservations.</p>
+</section>
+<section class="form-wrap narrow">
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+  <form class="booking-form" method="post" action="/login">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}" /><label
+      >Email<input name="email" type="email" required /></label
+    ><label>Password<input name="password" type="password" required /></label
+    ><button class="button" type="submit">
+      Log in <span aria-hidden="true">&rarr;</span>
+    </button>
+  </form>
+  <p class="form-note">
+    New customer? <a class="text-link" href="/register">Create an account.</a>
+  </p>
+</section>
+{% endblock %}

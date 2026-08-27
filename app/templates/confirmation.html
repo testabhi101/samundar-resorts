@@ -1,0 +1,101 @@
+{% extends "base.html" %} {% block title %}Booking {{ booking.reference }} | {{
+settings.app_name }}{% endblock %} {% block content %}
+<section class="confirmation band">
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+  <div class="confirmation-mark">
+    {% if booking.status.value == 'cancelled' %}&#10005;{% else %}&#10003;{%
+    endif %}
+  </div>
+  <p class="eyebrow">
+    Reservation {{ booking.status.value|replace('_', ' ') }}
+  </p>
+  <h1>
+    {% if booking.status.value == 'cancelled' %}This booking is cancelled.{%
+    else %}Your stay is on the calendar.{% endif %}
+  </h1>
+  <p class="lead">Booking reference <strong>{{ booking.reference }}</strong></p>
+  <div class="summary-grid">
+    <div>
+      <span>Guest</span><strong>{{ booking.customer.full_name }}</strong>
+    </div>
+    <div><span>Room</span><strong>{{ booking.room.name }}</strong></div>
+    <div>
+      <span>Check-in</span
+      ><strong>{{ booking.check_in }}<small>11:00 AM</small></strong>
+    </div>
+    <div>
+      <span>Check-out</span
+      ><strong>{{ booking.check_out }}<small>11:00 AM</small></strong>
+    </div>
+    <div><span>Guests</span><strong>{{ booking.guest_count }}</strong></div>
+    <div><span>Total</span><strong>INR {{ booking.total_amount }}</strong></div>
+  </div>
+  {% if booking.status.value != 'cancelled' %}
+  <div class="manage-panel">
+    <h2>Manage this stay</h2>
+    <form
+      class="booking-form"
+      method="post"
+      action="/booking/{{ booking.reference }}/modify"
+    >
+      <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+      <input
+        type="hidden"
+        name="contact"
+        value="{{ booking.customer.email }}"
+      />
+      <div class="form-grid">
+        <label
+          >Check-in<input
+            name="check_in"
+            type="date"
+            value="{{ booking.check_in }}"
+            required /></label
+        ><label
+          >Check-out<input
+            name="check_out"
+            type="date"
+            value="{{ booking.check_out }}"
+            required /></label
+        ><label
+          >Room<select name="room_id">
+            {% for room in rooms %}
+            <option value="{{ room.id }}">{{ room.name }}</option>
+            {% endfor %}
+          </select></label
+        ><label
+          >Guests<input
+            name="guest_count"
+            type="number"
+            min="1"
+            value="{{ booking.guest_count }}"
+            required
+        /></label>
+      </div>
+      <button class="button" type="submit">Update reservation</button>
+    </form>
+    <form
+      method="post"
+      action="/booking/{{ booking.reference }}/cancel"
+      class="cancel-form"
+    >
+      <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+      <input
+        type="hidden"
+        name="contact"
+        value="{{ booking.customer.email }}"
+      /><button class="text-link danger" type="submit">
+        Cancel this booking
+      </button>
+    </form>
+  </div>
+  {% endif %}
+  <div class="action-row">
+    <a class="button" href="/receipt/{{ booking.reference }}"
+      >Download PDF receipt</a
+    ><a class="text-link" href="/lookup">Manage another booking &rarr;</a>
+  </div>
+</section>
+{% endblock %}

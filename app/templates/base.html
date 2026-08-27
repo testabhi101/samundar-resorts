@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}{{ settings.app_name }}{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/site.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">Samundar <span>Resorts</span></a>
+      <nav aria-label="Main navigation">
+        <a href="/accommodation">Accommodation</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/location">Location</a>
+        <a href="/contact">Contact</a>
+        <a href="/book">Reserve</a>
+        <a href="/lookup">Manage booking</a>
+      </nav>
+      {% if request.session.get("customer_id") %}
+      <form method="post" action="/logout" class="nav-logout">
+        <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+        <button type="submit">Log out</button>
+      </form>
+      {% else %}
+      <a href="/login">Log in</a>
+      {% endif %}
+    </header>
+    <main>{% block content %}{% endblock %}</main>
+    <footer class="site-footer">
+      <div>
+        <strong>Samundar Resorts & Restaurant</strong><br />Shiroda - Velaghar
+        Rd, Maharashtra 416518
+      </div>
+      <div class="footer-links">
+        <a href="/accommodation">Accommodation</a
+        ><a href="/gallery">Photo Gallery</a><a href="/location">Location</a
+        ><a href="/contact">Contact</a>
+      </div>
+      <div>Open 24 hours<br /><a href="tel:09403853075">094038 53075</a></div>
+    </footer>
+  </body>
+</html>

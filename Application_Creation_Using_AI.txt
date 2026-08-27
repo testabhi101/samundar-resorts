@@ -1,0 +1,42 @@
+Assignment: Build, Push & Deploy an End-to-End Application Using AI
+
+Objective: Create a hotel website which has basic features using language as python , api using fastapi, backend using MySQL and free but third party secure payment gateway like Razorpay
+
+Plan should contain:
+
+Your plan should contain:
+
+1.Application name: Samundar Resorts & Restaurant
+
+2.Problem statement: Create a hotel website which has features of listed site using language as python , api using fastapi, backend using MySQL and free but third party secure payment gateway like Razorpay
+
+3.Target users: Indian Tourist or International Tourist want to do hotel room reservation for their holiday stay
+
+4.Main features: please use https://vengaseacliff.com as reference site along with it's listed features along with categories for my hotel website creation. Make sure we can easily add any other features or categories and application is easy to maintain and update. Please use comments in code for easier understanding
+
+5.Pages/screens required: Please use https://vengaseacliff.com as reference site pages and screens for reference but don't use their images instead place place holder images or dummy images where we can upload my own images
+
+6.Technology stack: anguage as python , api using fastapi, backend using MySQL and free but third party secure payment gateway like Razorpay
+
+7.Project folder structure: Use of standard python project structure, where we can add code for GitHub push , deploy to vercel or Heroku or something similar free platform.
+
+8.Data that needs to be stored: standard data for Indian Maharashtra tourist hotel reference vengaseacliff.com
+
+9.Development steps: please create currently in local , later we can push to GitHub and deploy to free platform like vercel or heorku
+
+10.Deployment approach: Once code is finalized we will deploy it to to free platform like vercel or heorku 
+Save the plan inside your project as:PLAN.md
+
+11.Rule:Review this plan and tell me if anything important is missing. Do not write any code yet.
+
+12.application should contain:
+Proper UI
+Navigation
+Forms/inputs
+Validation
+Some useful business logic
+Proper success/error messages
+Data display
+Basic responsive layout
+Site should provide protection against hackers since we are using tourist data and payment gateway so add safety measures
+

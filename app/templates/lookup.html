@@ -1,0 +1,28 @@
+{% extends "base.html" %} {% block title %}Manage booking | {{ settings.app_name
+}}{% endblock %} {% block content %}
+<section class="page-heading compact">
+  <p class="eyebrow">Your reservation</p>
+  <h1>Find your booking.</h1>
+  <p>
+    Use your booking reference and the email address or mobile number used
+    during reservation.
+  </p>
+</section>
+<section class="form-wrap narrow">
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+  <form class="booking-form" method="post" action="/lookup">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+    <label
+      >Booking reference<input
+        name="reference"
+        placeholder="SAM-XXXXXXXX"
+        required /></label
+    ><label>Email or mobile number<input name="contact" required /></label
+    ><button class="button" type="submit">
+      Find booking <span aria-hidden="true">&rarr;</span>
+    </button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %} {% block title %}Payment update | {{ settings.app_name
+}}{% endblock %} {% block content %}
+<section class="status-panel band">
+  <p class="eyebrow">Mock payment</p>
+  <h1>Payment was {{ payment.status.value }}.</h1>
+  <p>
+    Your room has not been confirmed. You can return to the reservation form and
+    try the successful payment outcome.
+  </p>
+  <a class="button" href="/book">Return to booking</a>
+</section>
+{% endblock %}

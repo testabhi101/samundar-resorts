@@ -1,0 +1,31 @@
+{% extends "base.html" %} {% block title %}Photo Gallery | {{ settings.app_name
+}}{% endblock %} {% block content %}
+<section class="page-heading">
+  <div class="breadcrumbs">
+    <a href="/">Home</a><span>/</span><strong>Photo Gallery</strong>
+  </div>
+  <p class="eyebrow">A glimpse of Samundar</p>
+  <h1>See a little of the place.</h1>
+  <p>
+    Placeholder galleries are organized by the same useful categories you can
+    expand with approved hotel photographs later.
+  </p>
+</section>
+<section class="gallery-grid band">
+  {% for category, image, description in categories %}<a
+    class="gallery-tile"
+    href="#{{ category|lower }}"
+    ><img src="{{ image }}" alt="{{ category }} placeholder image" />
+    <div>
+      <span>{{ category }}</span><strong>{{ description }} &rarr;</strong>
+    </div></a
+  >{% endfor %}
+</section>
+<section class="cta band">
+  <div>
+    <p class="eyebrow">Ready when you are</p>
+    <h2>Find your room<br />by the sea.</h2>
+  </div>
+  <a class="button" href="/book">Book now</a>
+</section>
+{% endblock %}

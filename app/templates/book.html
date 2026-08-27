@@ -1,0 +1,100 @@
+{% extends "base.html" %} {% block title %}Reserve a room | {{ settings.app_name
+}}{% endblock %} {% block content %}
+<section class="page-heading compact">
+  <p class="eyebrow">Reservation</p>
+  <h1>Plan your stay.</h1>
+  <p>Check-in at 11:00 AM. Check-out at 11:00 AM the following day.</p>
+</section>
+<section class="form-wrap">
+  {% if error %}
+  <div class="alert error">{{ error }}</div>
+  {% endif %}
+  <form class="booking-form" method="post" action="/book">
+    <input type="hidden" name="csrf" value="{{ csrf_token }}" />
+    <fieldset>
+      <legend>Your details</legend>
+      <div class="form-grid">
+        <label>Full name<input name="full_name" required minlength="2" /></label
+        ><label>Email<input name="email" type="email" required /></label
+        ><label class="wide"
+          >Address<textarea
+            name="address"
+            required
+            minlength="5"
+          ></textarea></label
+        ><label
+          >Mobile number<input name="mobile_number" required minlength="8"
+        /></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Your stay</legend>
+      <div class="form-grid">
+        <label
+          >Room<select name="room_id" required>
+            {% for room in rooms %}
+            <option value="{{ room.id }}">
+              {{ room.name }} - INR {{ room.price_per_night }}/night
+            </option>
+            {% endfor %}
+          </select></label
+        ><label
+          >Guests<input
+            name="guest_count"
+            type="number"
+            min="1"
+            max="20"
+            value="1"
+            required /></label
+        ><label
+          >Rooms<input
+            name="room_count"
+            type="number"
+            min="1"
+            max="5"
+            value="1"
+            required /></label
+        ><label
+          >Check-in<input
+            name="check_in"
+            type="date"
+            min="{{ today }}"
+            required /></label
+        ><label
+          >Check-out<input
+            name="check_out"
+            type="date"
+            min="{{ today }}"
+            required
+        /></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Mock payment</legend>
+      <div class="form-grid">
+        <label
+          >Payment amount<select name="payment_mode">
+            <option value="partial">
+              Partial payment ({{ settings.partial_payment_percent }}%)
+            </option>
+            <option value="full">Full payment</option>
+          </select></label
+        ><label
+          >Test outcome<select name="payment_outcome">
+            <option value="success">Successful payment</option>
+            <option value="failed">Failed payment</option>
+            <option value="cancelled">Cancelled payment</option>
+          </select></label
+        >
+      </div>
+      <p class="form-note">
+        This is a local test payment. No real payment details are collected. GST
+        and final payment terms will be configured later.
+      </p>
+    </fieldset>
+    <button class="button" type="submit">
+      Continue to payment <span aria-hidden="true">&rarr;</span>
+    </button>
+  </form>
+</section>
+{% endblock %}
